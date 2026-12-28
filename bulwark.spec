@@ -1,0 +1,64 @@
+%global debug_package %{nil}
+%global __brp_strip %{nil}
+%global __brp_strip_comment_note %{nil}
+%global __brp_strip_static_archive %{nil}
+%global __brp_check_rpaths %{nil}
+
+Name:           bulwark
+Version:        0.1.0~beta.96
+Release:        1%{?dist}
+Summary:        Bulwark Mail for the desktop
+
+License:        AGPL-3.0-only
+URL:            https://bulwarkmail.org
+Source0:        https://github.com/bulwarkmail/desktop/releases/download/v0.1.0-beta.96/bulwark-0.1.0-beta.96.x86_64.rpm
+Source1:        https://github.com/bulwarkmail/desktop/releases/download/v0.1.0-beta.96/bulwark-0.1.0-beta.96.aarch64.rpm
+
+ExclusiveArch:  x86_64 aarch64
+AutoReqProv:    no
+
+BuildRequires:  cpio
+BuildRequires:  rpm
+
+Requires:       alsa-lib
+Requires:       at-spi2-core
+Requires:       gtk3
+Requires:       libXScrnSaver
+Requires:       libXtst
+Requires:       libdrm
+Requires:       libnotify
+Requires:       libsecret
+Requires:       libuuid
+Requires:       mesa-libgbm
+Requires:       nss
+Requires:       xdg-utils
+
+%description
+Bulwark Mail for the desktop: a thin Electron shell around the Bulwark JMAP webmail client.
+
+%prep
+# Nothing to extract in %prep; upstream RPM is unpacked directly in %install.
+
+%build
+# Pre-compiled Electron application, nothing to build.
+
+%install
+mkdir -p %{buildroot}
+%ifarch x86_64
+rpm2cpio %{SOURCE0} | (cd %{buildroot} && cpio -idmu --no-absolute-filenames)
+%endif
+%ifarch aarch64
+rpm2cpio %{SOURCE1} | (cd %{buildroot} && cpio -idmu --no-absolute-filenames)
+%endif
+
+chmod 0755 %{buildroot}/opt/Bulwark/chrome-sandbox
+
+mkdir -p %{buildroot}%{_bindir}
+ln -sf /opt/Bulwark/bulwark %{buildroot}%{_bindir}/bulwark
+
+%files
+/opt/Bulwark
+%{_bindir}/bulwark
+%{_datadir}/applications/bulwark.desktop
+%{_datadir}/icons/hicolor/*/apps/bulwark.png
+%{_datadir}/mime/packages/bulwark.xml
