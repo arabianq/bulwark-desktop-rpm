@@ -37,7 +37,7 @@ Requires:       xdg-utils
 Bulwark Mail for the desktop: a thin Electron shell around the Bulwark JMAP webmail client.
 
 %prep
-# Nothing to extract in %prep; upstream RPM is unpacked directly in %install.
+# Upstream RPM is unpacked directly during installation.
 
 %build
 # Pre-compiled Electron application, nothing to build.
