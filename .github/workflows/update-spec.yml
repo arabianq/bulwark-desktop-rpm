@@ -1,0 +1,38 @@
+name: Update Spec File
+
+on:
+  schedule:
+    # Run every day at 00:00 UTC
+    - cron: '0 0 * * *'
+  workflow_dispatch: # Allow manual trigger
+
+permissions:
+  contents: write
+
+jobs:
+  update-spec:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Spec File
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          bash ./generate_spec.sh
+
+      - name: Check for changes
+        id: git-check
+        run: |
+          git diff --exit-code bulwark.spec || echo "changes=true" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and Push changes
+        if: steps.git-check.outputs.changes == 'true'
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add bulwark.spec
+          VERSION="$(awk '/^Version:/ {print $2; exit}' bulwark.spec)"
+          git commit -m "chore: update bulwark.spec to version ${VERSION}"
+          git push
