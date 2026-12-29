@@ -18,8 +18,8 @@ Source1:        https://github.com/bulwarkmail/desktop/releases/download/v0.1.0-
 ExclusiveArch:  x86_64 aarch64
 AutoReqProv:    no
 
-BuildRequires:  cpio
 BuildRequires:  rpm
+BuildRequires:  tar
 
 Requires:       alsa-lib
 Requires:       at-spi2-core
@@ -46,13 +46,15 @@ Bulwark Mail for the desktop: a thin Electron shell around the Bulwark JMAP webm
 %install
 mkdir -p %{buildroot}
 %ifarch x86_64
-rpm2cpio %{SOURCE0} | (cd %{buildroot} && cpio -idmu --no-absolute-filenames)
+rpm2archive %{SOURCE0} | tar -xzf - -C %{buildroot}
 %endif
 %ifarch aarch64
-rpm2cpio %{SOURCE1} | (cd %{buildroot} && cpio -idmu --no-absolute-filenames)
+rpm2archive %{SOURCE1} | tar -xzf - -C %{buildroot}
 %endif
 
 chmod 0755 %{buildroot}/opt/Bulwark/chrome-sandbox
+rm -rf %{buildroot}/usr/lib/.build-id
+rmdir %{buildroot}/usr/lib 2>/dev/null || true
 
 mkdir -p %{buildroot}%{_bindir}
 ln -sf /opt/Bulwark/bulwark %{buildroot}%{_bindir}/bulwark
