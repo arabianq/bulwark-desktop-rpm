@@ -42,6 +42,7 @@ RPM_VERSION="${VERSION//-/\~}"
 
 cat <<EOF > bulwark.spec
 %global debug_package %{nil}
+%global _build_id_links none
 %global __brp_strip %{nil}
 %global __brp_strip_comment_note %{nil}
 %global __brp_strip_static_archive %{nil}
@@ -80,7 +81,7 @@ Requires:       xdg-utils
 Bulwark Mail for the desktop: a thin Electron shell around the Bulwark JMAP webmail client.
 
 %prep
-# Nothing to extract in %prep; upstream RPM is unpacked directly in %install.
+# Upstream RPM is unpacked directly during installation.
 
 %build
 # Pre-compiled Electron application, nothing to build.
@@ -95,6 +96,8 @@ rpm2cpio %{SOURCE1} | (cd %{buildroot} && cpio -idmu --no-absolute-filenames)
 %endif
 
 chmod 0755 %{buildroot}/opt/Bulwark/chrome-sandbox
+rm -rf %{buildroot}/usr/lib/.build-id
+rmdir %{buildroot}/usr/lib 2>/dev/null || true
 
 mkdir -p %{buildroot}%{_bindir}
 ln -sf /opt/Bulwark/bulwark %{buildroot}%{_bindir}/bulwark
