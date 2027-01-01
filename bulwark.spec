@@ -6,14 +6,14 @@
 %global __brp_check_rpaths %{nil}
 
 Name:           bulwark
-Version:        0.1.0~beta.96
+Version:        0.1.0~beta.98
 Release:        1%{?dist}
 Summary:        Bulwark Mail for the desktop
 
 License:        AGPL-3.0-only
 URL:            https://bulwarkmail.org
-Source0:        https://github.com/bulwarkmail/desktop/releases/download/v0.1.0-beta.96/bulwark-0.1.0-beta.96.x86_64.rpm
-Source1:        https://github.com/bulwarkmail/desktop/releases/download/v0.1.0-beta.96/bulwark-0.1.0-beta.96.aarch64.rpm
+Source0:        https://github.com/bulwarkmail/desktop/releases/download/v0.1.0-beta.98/bulwark-0.1.0-beta.98.x86_64.rpm
+Source1:        https://github.com/bulwarkmail/desktop/releases/download/v0.1.0-beta.98/bulwark-0.1.0-beta.98.aarch64.rpm
 
 ExclusiveArch:  x86_64 aarch64
 AutoReqProv:    no
